@@ -32,6 +32,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 .open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;
  background:linear-gradient(135deg,var(--acc),#25c06a);color:#04140b;border-radius:14px;padding:15px;
  font-weight:800;font-size:16px}
+.open.soon{background:#22304d;color:var(--muted);cursor:not-allowed;box-shadow:none}
 .hint{color:var(--muted);font-size:11.5px;margin-top:9px;text-align:center}
 .note{color:var(--muted);font-size:12.5px;line-height:1.8}
 footer{color:var(--muted);font-size:11px;text-align:center;padding:16px 10px 24px}
@@ -39,14 +40,25 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:16px 10px 24p
 </head>
 <body>
 <header>
-  <span class="logo">WE</span>موقع باقات WE — تبويبين: حجز باقات يوم 16، وإضافة الباقات.
-  <div><h1>باقات WE</h1><p>حجز وإضافة الباقات — نفس الشيت</p></div>
+  <span class="logo">WE</span>
+  <div><h1>باقات WE</h1><p>حجز باقات يوم 1 ويوم 16، وإضافة الباقات — نفس الشيت</p></div>
 </header>
 <main>
   <div class="tabs">
+    <button data-tab="book1">🎫 حجز باقات يوم 1</button>
     <button class="on" data-tab="book">🎫 حجز باقات يوم 16</button>
     <button data-tab="add">➕ إضافة الباقات</button>
   </div>
+
+  <section class="panel" id="panel-book1">
+    <div class="card">
+      <h2>حجز باقات يوم 1</h2>
+      <div class="sub">تسجيل حجز على خطوط يوم 1: تختار الخط (مع عدد الأماكن الفاضية والجيجات المتبقية)، الاسم، الرقم، الجيجا، الدفع، والملاحظة. بيتسجل في تاب «حجز يوم 1».</div>
+      <a class="open soon" id="book1-link" aria-disabled="true">قريب</a>
+      <div class="hint" id="book1-hint">تطبيق يوم 1 لسه بيتجهّز — الزرار هيشتغل أول ما اللينك يتركب.</div>
+    </div>
+    <div class="card note">جوجل بتمنع عرض تطبيقات Apps Script داخل صفحة تانية (iframe)، فالتطبيق بيفتح في تاب لوحده من الزرار اللي فوق.</div>
+  </section>
 
   <section class="panel on" id="panel-book">
     <div class="card">
@@ -70,6 +82,24 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:16px 10px 24p
   <footer>الأدوات دي بتشتغل بحساب جوجل المالك — بتفتح على طول لو إنت مسجل دخول.</footer>
 </main>
 <script>
+/* ====== لينك تطبيق «حجز باقات يوم 1» — غيّر السطر ده بس ====== */
+const BOOK1_URL = "";   // ← حط اللينك بين العلامتين، وبعدها ارفع الملف
+/* ========================================================== */
+
+(function(){
+  var link = document.getElementById('book1-link');
+  var hint = document.getElementById('book1-hint');
+  if (BOOK1_URL) {
+    link.href = BOOK1_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'افتح تطبيق حجز يوم 1 ↗';
+    link.classList.remove('soon');
+    link.removeAttribute('aria-disabled');
+    hint.textContent = 'لو جوجل رفضت العرض جوه الصفحة، الزرار ده بيفتحه في تاب لوحده.';
+  }
+})();
+
 document.querySelectorAll('.tabs button').forEach(function(b){
   b.addEventListener('click', function(){
     document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
