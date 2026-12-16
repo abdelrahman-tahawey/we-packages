@@ -42,7 +42,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:16px 10px 24p
 <body>
 <header>
   <span class="logo">WE</span>
-  <div><h1>باقات WE</h1><p>حجز باقات يوم 1 ويوم 16، وإضافة الباقات وباقات اتصالات</p></div>
+  <div><h1>باقات WE</h1><p>حجز باقات يوم 1 ويوم 16، إضافة الباقات وباقات اتصالات، ولوحة الباقات</p></div>
 </header>
 <main>
   <div class="tabs">
@@ -50,6 +50,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:16px 10px 24p
     <button class="on" data-tab="book">🎫 حجز باقات يوم 16</button>
     <button data-tab="add">➕ إضافة الباقات</button>
     <button data-tab="addet">📶 إضافة باقات اتصالات</button>
+    <button data-tab="board">📊 لوحة الباقات</button>
   </div>
 
   <section class="panel" id="panel-book1">
@@ -87,6 +88,16 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:16px 10px 24p
       <h2>إضافة باقات اتصالات</h2>
       <div class="sub">تسجيل باقة جديدة على خط اتصالات: تختار الخط، الاسم، الرقم، الجيجا، الدفع، والملاحظة — وبتتسجل في شيت «باقات اتصالات».</div>
       <a class="open" href="https://script.google.com/macros/s/AKfycbwIh5B2qVjYnZH5J-0BtvSRzLiAZG9PzYRHKKJWBK_Jq_MSwqwb0n33JDd38xkh02aL/exec" target="_blank" rel="noopener">افتح تطبيق إضافة باقات اتصالات ↗</a>
+      <div class="hint">لو جوجل رفضت العرض جوه الصفحة، الزرار ده بيفتحه في تاب لوحده.</div>
+    </div>
+    <div class="card note">جوجل بتمنع عرض تطبيقات Apps Script داخل صفحة تانية (iframe)، فالتطبيق بيفتح في تاب لوحده من الزرار اللي فوق.</div>
+  </section>
+
+  <section class="panel" id="panel-board">
+    <div class="card">
+      <h2>لوحة الباقات</h2>
+      <div class="sub">لوحة قراءة فقط: بتعرض الباقات لكل يوم وخط، بحث برقم العميل، فلاتر (فاضي، مشغول، عدّى 50%، قرب يخلص، بالسالب)، كارت ملخص، تصدير CSV، ومقارنة يوم 1 مع يوم 16 — من غير أي تعديل على الشيت.</div>
+      <a class="open" href="https://script.google.com/macros/s/AKfycbxqvhYcOjYBd1WiyfDlHMF_g09L-gj-Itm0vnjunQtVm0wFpnoov_OTHVjHXBh4W3bIxg/exec" target="_blank" rel="noopener">افتح لوحة الباقات ↗</a>
       <div class="hint">لو جوجل رفضت العرض جوه الصفحة، الزرار ده بيفتحه في تاب لوحده.</div>
     </div>
     <div class="card note">جوجل بتمنع عرض تطبيقات Apps Script داخل صفحة تانية (iframe)، فالتطبيق بيفتح في تاب لوحده من الزرار اللي فوق.</div>
